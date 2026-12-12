@@ -59,7 +59,9 @@
   .browser .bar i{width:10px;height:10px;border-radius:50%;background:#cfd6e2}
   .browser .bar span{margin-left:10px;flex:1;height:20px;border-radius:4px;background:#fff;border:1px solid #e1e6ee;font-size:11px;color:var(--mut);display:flex;align-items:center;padding:0 10px;overflow:hidden;white-space:nowrap}
   .phone{border:8px solid #111;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -20px rgba(7,26,61,.35)}
-  .phone img{width:100%}
+  .phone img,.phone video{width:100%;display:block}
+  .browser video{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;background:#f4f3f0}
+  @media (prefers-reduced-motion:reduce){.demo-video{animation:none}}
 
   /* planos */
   section{padding:80px 0}
@@ -164,7 +166,7 @@
     </div>
     <div class="browser">
       <div class="bar"><i></i><i></i><i></i><span>suarelojoaria.com.br</span></div>
-      <img src="assets/home-d.jpg" alt="Página inicial da loja de demonstração" />
+      <video class="demo-video" src="assets/loja-demo-desktop.mp4" poster="assets/loja-demo-desktop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: cliente navegando, escolhendo um relógio e pagando com Pix na loja de demonstração"></video>
     </div>
   </div>
 
@@ -184,7 +186,7 @@
             </div>
             <p class="pos">O cliente monta a sacola e o pedido chega pronto na conversa da loja, com itens, total, entrega e forma de pagamento.</p>
             <div class="visual">
-              <div class="phone"><img src="assets/ess-home-m.jpg" alt="Plano Essencial no celular" loading="lazy" /></div>
+              <div class="phone"><video class="demo-video" src="assets/loja-demo-mobile.mp4" poster="assets/loja-demo-mobile-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: pedido enviado pelo WhatsApp no celular"></video></div>
               <div class="phone"><img src="assets/wa-form-m.jpg" alt="Pedido sendo enviado ao WhatsApp" loading="lazy" /></div>
             </div>
             <ul class="items">
@@ -324,5 +326,8 @@
     <span>Demonstração: a loja Ponteiro, as marcas e os preços são ilustrativos. Fotos de banco de imagens.</span>
   </div>
 </footer>
+<script>
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".demo-video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+</script>
 </body>
 </html>
