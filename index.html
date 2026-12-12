@@ -109,9 +109,10 @@
   .step{border:1px solid var(--line);border-radius:12px;padding:28px}
   .step h3{font-size:20px;font-weight:800;margin-bottom:14px}
   .step ol{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
-  .step li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;color:var(--text)}
+  .step li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.6;color:var(--text)}
+  .step li b{color:var(--ink);font-weight:700}
   .step li:before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--navy);display:flex;align-items:center;justify-content:center;margin-top:1px}
-  code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:4px;color:var(--ink)}
+  code{white-space:nowrap;font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:4px;color:var(--ink)}
 
   /* fechamento */
   .close{background:var(--navy);color:#fff;padding:64px 0}
@@ -286,17 +287,17 @@
         <div class="step">
           <h3>Plano Essencial</h3>
           <ol>
-            <li>Escolha um relógio e toque em <b>Adicionar à sacola</b>.</li>
-            <li>Na sacola, toque em <b>Finalizar pelo WhatsApp</b> e informe nome e CEP.</li>
-            <li>O WhatsApp abre com o pedido escrito, pronto para enviar.</li>
+            <li><span>Escolha um relógio e toque em <b>Adicionar à sacola</b>.</span></li>
+            <li><span>Na sacola, toque em <b>Finalizar pelo WhatsApp</b> e informe nome e CEP.</span></li>
+            <li><span>O WhatsApp abre com o pedido escrito, pronto para enviar.</span></li>
           </ol>
         </div>
         <div class="step">
           <h3>Plano Completo</h3>
           <ol>
-            <li>Escolha um relógio e toque em <b>Comprar agora</b>.</li>
-            <li>Use o CPF de teste <code>529.982.247-25</code> e o cartão <code>4242 4242 4242 4242</code>, ou pague com Pix.</li>
-            <li>Abra o <b>painel</b> (ícone de usuário no topo) e veja o seu pedido.</li>
+            <li><span>Escolha um relógio e toque em <b>Comprar agora</b>.</span></li>
+            <li><span>Use o CPF de teste <code>529.982.247-25</code> e o cartão <code>4242 4242 4242 4242</code>, ou pague com Pix.</span></li>
+            <li><span>Abra o <b>painel</b> (ícone de usuário no topo) e veja o seu pedido.</span></li>
           </ol>
         </div>
       </div>
